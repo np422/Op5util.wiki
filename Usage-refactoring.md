@@ -19,17 +19,18 @@ op5util update hostgruop -m web01.prd.comian.com webservers
 ```
 
 
-
+                                                                          +---  -i/--ipaddr   -------+
                                                                           +---   --icon   -----------+
                                                                           +---  -g/--hostgroup   ----+
                                                                           +---  -c/--contactgroup  --+
                                                                           +---  -a/--alias  ---------+
               +-- update --+    +---  -n/--no-commit ---+                 ↓                          ↑
-op5util -+----+-- add -----+----+-----------------------+---+--- host ----+---  -i/--ipaddr   -------+--- hostname
+op5util -+----+-- add -----+----+-----------------------+---+--- host ----+--------------------------+--- hostn_ame
          |    +-- remove --+                                |
+         |                                                  |                 +---  -m/--member  ---+
          |                                                  |                 +---  -s/--service ---+
          |                                                  |                 ↓                     ↑
-         |                                                  +--- hostgroup ---+---  -m/--member  ---+--- hostgroup_name
+         |                                                  +--- hostgroup ---+---------------------+--- hostgroup_name
          |                                                  |
          |                                                  +--- hostgroup_host -- hostgroup_name -- host_name
          |                                                  |
@@ -42,17 +43,17 @@ op5util -+----+-- add -----+----+-----------------------+---+--- host ----+---  
          |                                                  +--- (command)
          |
          +----- list ---+----------------------------+---+--- hosts
-         |              ↓                            ↑   +--- host_services
-         |              +---  -l/--long/--details ---+   +--- hostgroups
-         |                                               +--- hostgroup_members
-         |                                               +--- hostgroup_services
-         |                                               +--- contactgroup
-         |                                               +--- contactgroup_members
+         |              +---  -l/--long/--details ---+   +--- host_services
+         |                                               +--- hostgroups
+         |                                               +--- hostgroup_members ------ hostgroup_name
+         |                                               +--- hostgroup_services ----- hostgroup_name
+         |                                               +--- contactgroups
+         |                                               +--- contactgroup_members --- contactgroup_name
          |                                               +--- ...
          |
          +----- show ---+----------------------------+---+--- host ----------- host_name
-         |              ↓                            ↑   +--- hostgroup ------ hostgroup_name
-         |              +---  -l/--long/--details ---+   +--- (commmands) ---- command_name
+         |              +---  -l/--long/--details ---+   +--- hostgroup ------ hostgroup_name
+         |                                               +--- (commmands) ---- command_name
          |                                               +--- host_service --- TBD
          |                                               +--- TBD
          +----- commit ------------ config/<empty>
@@ -61,8 +62,8 @@ op5util -+----+-- add -----+----+-----------------------+---+--- host ----+---  
          |                  +------ checks
          |
          +----- status ---+----------------------------+---+--- all/<empty>
-         |                ↓                            ↑   +--- hostname
-         |                +---  -l/--long/--details ---+
+         |                +---  -l/--long/--details ---+   +--- hostname
+         |
          |
          +---- acknowledge -------- hostname
          |
@@ -80,7 +81,9 @@ op5util -+----+-- add -----+----+-----------------------+---+--- host ----+---  
 
 ```
 
-### Global options.
+Cowsay will be used to generate ascii art for ```op5util authors``` command.
+
+## Global options.
 
 ```
 -n --no-commit
