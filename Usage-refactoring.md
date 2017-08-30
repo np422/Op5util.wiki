@@ -2,13 +2,14 @@
 
 Items in parenthesis will not be implemented with first release.
 
-Underscore subcommands to add/remove/update defines relationships and should be
-aliased so add host_hostgroup and hostgroup_host performs the same task, but
+Underscore sub-commands to add/remove/update is used to define relationships
+between other config entities and should be aliased so they can be used either
+way, add host_hostgroup and hostgroup_host performs the same task, but
 with the arguments in flipped order, as in the example below, all commands
 should do the same task, and you can user whatever feels naturally for you.
 
-```
-op5util add host_hogroup web01-prd.domain.com webservers
+```sh
+op5util add host_hostgroup web01-prd.domain.com webservers
 op5util add hostgroup_host webservers web01-prd.comain.com
 op5util update host -g webservers web01-prd.comain.com
 op5util update hostgruop -m web01.prd.comian.com webservers
@@ -74,14 +75,12 @@ op5util -+----+-- add -----+----+-----------------------+---+--- host ----+-----
          |                     +--- tcsh
          |
          +--- help ------------+--- usage/<empty>
-         |                     +--- command
-         |                     +--- authentication
-         |
-         +--- authors ------------- show (ascii-art)
-
+                               +--- command
+                               +--- authentication
 ```
 
-Cowsay will be used to generate ascii art for ```op5util authors``` command.
+Any word that's appear together with <empty> may be omitted in the command and that action will be performed as the default.
+
 
 ## Global options.
 
