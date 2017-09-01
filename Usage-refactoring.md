@@ -20,47 +20,47 @@ op5util update hostgruop -m web01.prd.comian.com webservers
 ```
 
 
-                                                                          +---  -i/--ipaddr   -------+
-                                                                          +---   --icon   -----------+
-                                                                          +---  -g/--hostgroup   ----+
-                                                                          +---  -c/--contactgroup  --+
-                                                                          +---  -a/--alias  ---------+
-              +-- update --+    +---  -n/--no-commit ---+                 ↓                          ↑
-op5util -+----+-- add -----+----+-----------------------+---+--- host ----+--------------------------+--- hostn_ame
+                                                                          +---   -i/--ipaddr A -------+
+                                                                          +---    --icon I -----------+
+                                                                          +--- * -g/--hostgroup G ----+
+                                                                          +--- * -c/--contactgroup C -+
+                                                                          +---   -a/--alias A---------+
+              +-- update --+    +---  -n/--no-commit ---+                 ↓                           ↑
+op5util -+----+-- add -----+----+-----------------------+---+--- host ----+---------------------------+--- hostn_ame
          |    +-- remove --+                                |
-         |                                                  |                 +---  -m/--member  ---+
-         |                                                  |                 +---  -s/--service ---+
-         |                                                  |                 ↓                     ↑
-         |                                                  +--- hostgroup ---+---------------------+--- hostgroup_name
+         |                                                  +--- hostgroup --- hostgroup_name
          |                                                  |
          |                                                  +--- hostgroup_host -- hostgroup_name -- host_name
          |                                                  |
          |                                                  +--- (contactgroup)
          |                                                  +--- (contactgroup_member)
-         |                                                  +--- (contactgroup_service)
          |                                                  +--- (contactgroup_host)
-         |                                                  +--- (hostgroup_service)
-         |                                                  +--- (host_service)
-         |                                                  +--- (command)
+         |                                                  +--- (checkcommand)
+         |                                                  +--- (service)
          |
-         +----- list ---+----------------------------+---+--- hosts
-         |              +---  -l/--long/--details ---+   +--- host_services
-         |                                               +--- hostgroups
-         |                                               +--- hostgroup_members ------ hostgroup_name
-         |                                               +--- hostgroup_services ----- hostgroup_name
-         |                                               +--- contactgroups
-         |                                               +--- contactgroup_members --- contactgroup_name
-         |                                               +--- ...
+         +--- list  -------+----------------------------+---+--- hosts
+         |                 +---  -l/--long/--details ---+   +--- host_services
+         |                                                  +--- hostgroups
+         |                                                  +--- hostgroup_members --------------- hostgroup_name
+         |                                                  +--- hostgroup_servicechecks---------- hostgroup_name
+         |                                                  +--- contactgroups
+         |                                                  +--- contactgroup_hosts - *  -h H----- contactgroup_name
+         |                                                  +--- ...
          |
-         +----- show ---+----------------------------+---+--- host ----------- host_name
-         |              +---  -l/--long/--details ---+   +--- hostgroup ------ hostgroup_name
-         |                                               +--- (commmands) ---- command_name
-         |                                               +--- host_service --- TBD
-         |                                               +--- TBD
+         +--- show/info ---+----------------------------+---+--- host ----------- host_name
+         |                 +---  -l/--long/--details ---+   +--- hostgroup ------ hostgroup_name
+         |                                                  +--- (commmands) ---- command_name
+         |                                                  +--- host_service --- TBD
+         |                                                  +--- TBD
          +----- commit ------------ config/<empty>
          |
-         +----- schedule ---+------ downtime (-t,-w,-c)
-         |                  +------ checks
+         +--- schedule ---+------ checks ----------------------- host
+         |                |
+         |                |               +- -w/--wait N  ---+
+         |                |               +- -c/--comment C -+
+         |                |               +- -t/--time T ----+
+         |                |               ↓                  ↑
+         |                +-- downtime ---+------------------+-- host
          |
          +----- status ---+----------------------------+---+--- all/<empty>
          |                +---  -l/--long/--details ---+   +--- hostname
