@@ -11,6 +11,6 @@ Export Op5 perfdata to grafana so you won't be ashamed of how hideously ugly the
 
 ![](http://i.imgur.com/qwHDbma.png)
 
+Or perhaps an Op5 dashboard, using the https://github.com/Smashing/smashing dashboard framework.
 
- 
-
+![](https://i.imgur.com/elUptQr.png)
